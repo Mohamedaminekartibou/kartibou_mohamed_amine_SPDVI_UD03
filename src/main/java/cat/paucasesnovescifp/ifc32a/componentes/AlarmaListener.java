@@ -4,10 +4,13 @@
  */
 package cat.paucasesnovescifp.ifc32a.componentes;
 
+import java.util.EventListener;
+
 /**
  *
  * @author Usuario
  */
-public interface AlarmaListener {
-    
+public interface AlarmaListener extends EventListener {
+
+    void alarmaActivada(AlarmaEvent event);
 }

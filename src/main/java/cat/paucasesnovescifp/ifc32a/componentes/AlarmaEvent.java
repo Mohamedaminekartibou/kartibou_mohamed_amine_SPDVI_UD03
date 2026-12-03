@@ -4,10 +4,18 @@
  */
 package cat.paucasesnovescifp.ifc32a.componentes;
 
-/**
- *
- * @author Usuario
- */
-public class AlarmaEvent {
-    
+import java.util.EventObject;
+
+public class AlarmaEvent extends EventObject {
+
+    private final String mensaje;
+
+    public AlarmaEvent(Object source, String mensaje) {
+        super(source);
+        this.mensaje = mensaje;
+    }
+
+    public String getMensaje() {
+        return mensaje;
+  }
 }
