@@ -17,5 +17,5 @@ public class AlarmaEvent extends EventObject {
 
     public String getMensaje() {
         return mensaje;
-  }
+    }
 }

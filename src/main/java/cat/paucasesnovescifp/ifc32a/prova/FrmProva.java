@@ -5,6 +5,8 @@
 
 package cat.paucasesnovescifp.ifc32a.prova;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Usuario
@@ -15,8 +17,22 @@ public class FrmProva extends javax.swing.JFrame {
 
     /** Creates new form FrmProva */
     public FrmProva() {
-        initComponents();
-    }
+    initComponents();
+    
+    rb24Horas.setSelected(true);
+    setTitle("Reloj Digital con Alarma");
+    setLocationRelativeTo(null);
+    setResizable(false);
+
+    relojDigital8.addAlarmaListener(evento -> {
+        JOptionPane.showMessageDialog(
+            this,
+            evento.getMensaje(),
+            "Alarma",
+            JOptionPane.INFORMATION_MESSAGE
+        );
+    });
+}
 
     /** This method is called from within the constructor to
      * initialize the form.
@@ -132,6 +148,11 @@ public class FrmProva extends javax.swing.JFrame {
         });
 
         btnProgramar.setText("Programar alarma");
+        btnProgramar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnProgramarActionPerformed(evt);
+            }
+        });
 
         jLabel6.setText("Minuto: ");
 
@@ -178,16 +199,16 @@ public class FrmProva extends javax.swing.JFrame {
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(txtHora, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(txtMinuto, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(32, 32, 32)
                                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(relojDigital8, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(52, 52, 52)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(relojDigital8, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)))
                         .addGap(34, 34, 34))))
         );
         layout.setVerticalGroup(
@@ -196,12 +217,11 @@ public class FrmProva extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(64, 64, 64)
-                        .addComponent(jLabel2)
-                        .addGap(54, 54, 54))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(relojDigital8, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)))
+                        .addComponent(jLabel2))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(31, 31, 31)
+                        .addComponent(relojDigital8, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(13, 13, 13)
                 .addComponent(jLabel3)
                 .addGap(19, 19, 19)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -232,7 +252,7 @@ public class FrmProva extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void rb24HorasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rb24HorasActionPerformed
-    relojDigital2.setFormato24Horas(true);        // TODO add your handling code here:
+        relojDigital8.setFormato24Horas(true);       // TODO add your handling code here:
     }//GEN-LAST:event_rb24HorasActionPerformed
 
     private void txtHoraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtHoraActionPerformed
@@ -248,8 +268,37 @@ public class FrmProva extends javax.swing.JFrame {
     }//GEN-LAST:event_txtMensajeActionPerformed
 
     private void rb12HorasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rb12HorasActionPerformed
-    relojDigital2.setFormato24Horas(false);   // TODO add your handling code here:
+         relojDigital8.setFormato24Horas(false);   // TODO add your handling code here:
     }//GEN-LAST:event_rb12HorasActionPerformed
+
+    private void btnProgramarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProgramarActionPerformed
+        try {
+            int hora = Integer.parseInt(txtHora.getText().trim());
+            int minuto = Integer.parseInt(txtMinuto.getText().trim());
+
+            relojDigital8.setHoraAlarma(hora);
+            relojDigital8.setMinutoAlarma(minuto);
+            relojDigital8.setMensajeAlarma(txtMensaje.getText().trim());
+            relojDigital8.setAlarmaActivada(chkAlarma.isSelected());
+
+            if (chkAlarma.isSelected()) {
+                JOptionPane.showMessageDialog(
+                        this, "Alarma programada correctamente"
+                );
+            } else {
+                JOptionPane.showMessageDialog(
+                        this, "La alarma está desactivada"
+                );
+            }
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(
+                    this, "Introduce una hora y unos minutos válidos"
+            );
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }  // TODO add your handling code here:
+    }//GEN-LAST:event_btnProgramarActionPerformed
 
     /**
      * @param args the command line arguments
