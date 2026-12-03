@@ -4,18 +4,44 @@
  */
 package cat.paucasesnovescifp.ifc32a.componentes;
 
+import java.awt.BorderLayout;
+import java.awt.Font;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+import javax.swing.Timer;
+
 /**
  *
  * @author Usuario
  */
 public class RelojDigital extends javax.swing.JPanel {
 
+    private boolean formato24Horas = true;
+    private boolean alarmaActivada = false;
+    private int horaAlarma = 0;
+    private int minutoAlarma = 0;
+    private String mensajeAlarma = "¡Alarma!";
+
+    private Timer timer;
+    private List<AlarmaListener> listeners = new ArrayList<>();
+    private LocalDateTime ultimaAlarmaDisparada = null;
     /**
      * Creates new form RelojDigital
      */
-    public RelojDigital() {
-        initComponents();
-    }
+   public RelojDigital() {
+    initComponents();
+
+    
+
+    timer = new Timer(1000, e -> actualizarReloj());
+    timer.start();
+
+    actualizarReloj();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -26,19 +52,132 @@ public class RelojDigital extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
+
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 32)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("00:00:00");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(127, 127, 127)
+                .addComponent(jLabel1)
+                .addContainerGap(145, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(125, 125, 125)
+                .addComponent(jLabel1)
+                .addContainerGap(138, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
+
+    private void actualizarReloj() {
+        LocalDateTime ahora = LocalDateTime.now();
+
+        DateTimeFormatter formato;
+
+        if (formato24Horas) {
+            formato = DateTimeFormatter.ofPattern("HH:mm:ss");
+        } else {
+            formato = DateTimeFormatter.ofPattern("hh:mm:ss a");
+        }
+
+            jLabel1.setText(ahora.format(formato));        
+            comprobarAlarma(ahora);
+    }
+
+    private void comprobarAlarma(LocalDateTime ahora) {
+        if (!alarmaActivada) {
+            return;
+        }
+
+        if (ahora.getHour() == horaAlarma
+                && ahora.getMinute() == minutoAlarma) {
+
+            LocalDateTime minutoActual = ahora.withSecond(0).withNano(0);
+
+            if (!minutoActual.equals(ultimaAlarmaDisparada)) {
+                ultimaAlarmaDisparada = minutoActual;
+
+                AlarmaEvent evento = new AlarmaEvent(this, mensajeAlarma);
+
+                for (AlarmaListener listener : listeners) {
+                    listener.alarmaActivada(evento);
+                }
+            }
+        }
+    }
+
+// Propiedad: formato de 24 horas
+    public boolean isFormato24Horas() {
+        return formato24Horas;
+    }
+
+    public void setFormato24Horas(boolean formato24Horas) {
+        this.formato24Horas = formato24Horas;
+        actualizarReloj();
+    }
+
+// Propiedad: alarma activada
+    public boolean isAlarmaActivada() {
+        return alarmaActivada;
+    }
+
+    public void setAlarmaActivada(boolean alarmaActivada) {
+        this.alarmaActivada = alarmaActivada;
+    }
+
+// Propiedad: hora de la alarma
+    public int getHoraAlarma() {
+        return horaAlarma;
+    }
+
+    public void setHoraAlarma(int horaAlarma) {
+        if (horaAlarma < 0 || horaAlarma > 23) {
+            throw new IllegalArgumentException("La hora debe estar entre 0 y 23");
+        }
+        this.horaAlarma = horaAlarma;
+    }
+
+// Propiedad: minuto de la alarma
+    public int getMinutoAlarma() {
+        return minutoAlarma;
+    }
+
+    public void setMinutoAlarma(int minutoAlarma) {
+        if (minutoAlarma < 0 || minutoAlarma > 59) {
+            throw new IllegalArgumentException("Los minutos deben estar entre 0 y 59");
+        }
+        this.minutoAlarma = minutoAlarma;
+    }
+
+// Propiedad: mensaje de la alarma
+    public String getMensajeAlarma() {
+        return mensajeAlarma;
+    }
+
+    public void setMensajeAlarma(String mensajeAlarma) {
+        this.mensajeAlarma = mensajeAlarma;
+    }
+
+// Registro de eventos
+    public void addAlarmaListener(AlarmaListener listener) {
+        listeners.add(listener);
+    }
+
+    public void removeAlarmaListener(AlarmaListener listener) {
+        listeners.remove(listener);
+    }
+
+  
 }
