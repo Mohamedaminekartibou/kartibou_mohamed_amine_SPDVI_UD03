@@ -232,6 +232,7 @@ public class FrmProva extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void rb24HorasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rb24HorasActionPerformed
+    relojDigital2.setFormato24Horas(true);        // TODO add your handling code here:
     }//GEN-LAST:event_rb24HorasActionPerformed
 
     private void txtHoraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtHoraActionPerformed
@@ -247,7 +248,7 @@ public class FrmProva extends javax.swing.JFrame {
     }//GEN-LAST:event_txtMensajeActionPerformed
 
     private void rb12HorasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rb12HorasActionPerformed
-        // TODO add your handling code here:
+    relojDigital2.setFormato24Horas(false);   // TODO add your handling code here:
     }//GEN-LAST:event_rb12HorasActionPerformed
 
     /**
