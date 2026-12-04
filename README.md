@@ -40,12 +40,7 @@ kartibou_mohamed_amine_SPDVI_UD03/
 | `AlarmaListener` | Interfaz para recibir los eventos de alarma. |
 | `FrmProva` | Ventana de prueba para comprobar el funcionamiento del componente. |
 
-## Tecnologías utilizadas
 
-- Java 24
-- Java Swing
-- Maven
-- Apache NetBeans
 
 ## Cómo ejecutar el proyecto
 
