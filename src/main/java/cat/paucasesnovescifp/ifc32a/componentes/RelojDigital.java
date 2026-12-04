@@ -4,8 +4,7 @@
  */
 package cat.paucasesnovescifp.ifc32a.componentes;
 
-import java.awt.BorderLayout;
-import java.awt.Font;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
